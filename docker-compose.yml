@@ -1,0 +1,31 @@
+version: "3.9"
+
+services:
+  nginx:
+    build: ./nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - blue
+      - green
+      - canary
+
+  blue:
+    build: ./apps/blue
+
+  green:
+    build: ./apps/green
+
+  canary:
+    build: ./apps/canary
+
+  controller:
+    build: ./controller
+
+  monitor:
+    build: ./monitor
+
+  dashboard:
+    build: ./dashboard
+    ports:
+      - "5000:5000"
